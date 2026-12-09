@@ -837,3 +837,92 @@ html { scroll-padding-top: 120px; }
 .v3-faq .faq-a { padding-right: 0; }
 #about .member-photo { box-shadow: var(--shadow-sm); }
 .v3-recruit { border: 0; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--red), var(--blue)) border-box; border: 3px solid transparent; box-shadow: var(--shadow-md); }
+
+/* =========================================================
+   v4 レポート反映（優先度・高）
+   ========================================================= */
+
+
+/* 1. トップの実績バッジ */
+.v3-trust {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm);
+}
+.v3-trust strong { font-family: var(--font-en); font-weight: 700; font-size: 46px; line-height: 1; color: var(--ink); }
+.v3-trust strong small { font-size: 24px; }
+.v3-trust span { display: grid; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.v3-trust b { font-weight: 900; }
+.v3-trust span small { font-size: 11px; font-weight: 500; color: var(--muted); }
+
+/* 2. 共感の一文 */
+.v3-affinity {
+  margin: clamp(40px, 6vw, 56px) auto 0; max-width: 34em; text-align: center;
+  font-size: clamp(16px, 2vw, 19px); font-weight: 700; color: var(--ink); line-height: 1.9;
+}
+
+/* 3. 中盤の申込ボタン・ボタン近くの一言 */
+.mid-cta { margin-top: clamp(40px, 6vw, 56px); display: grid; justify-items: center; gap: 12px; text-align: center; padding: clamp(24px, 4vw, 36px); background: var(--paper); border-radius: 24px; }
+.mid-cta-lead { font-size: clamp(18px, 2.4vw, 22px); font-weight: 900; color: var(--ink); }
+.microcopy { font-size: 13px; font-weight: 700; color: var(--muted); }
+.microcopy::before { content: "✓ "; color: var(--ink); }
+.v3-agent-cta .microcopy { grid-column: 2; justify-self: center; margin-top: -8px; }
+@media (max-width: 760px) { .v3-agent-cta .microcopy { grid-column: 1; } }
+
+/* 4. 赤は「申込ボタン」と「無料」だけに */
+.v3-ico-circle { background: var(--paper); color: var(--ink); }
+.v3-ico-circle.red { background: rgba(255,255,255,.1); color: #fff; }
+.v3-answer { background: var(--ink); box-shadow: 0 14px 30px rgba(17,17,17,.2); }
+.v3-answer::before { border-bottom-color: var(--ink); }
+.v3-answer strong { color: var(--ink); }
+.v3-timeline::before { background: repeating-linear-gradient(90deg, #BDBAB4 0 8px, transparent 8px 14px); }
+.v3-timeline .step-num { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 760px) { .v3-timeline::before { background: repeating-linear-gradient(180deg, #BDBAB4 0 8px, transparent 8px 14px); } }
+.voices-stat strong { color: var(--ink); }
+.quote::before { color: var(--muted); }
+.v3-stat { background: #fff; color: var(--ink); box-shadow: none; }
+.v3-stat .precari-stat-label, .v3-stat .precari-stat-note span { color: var(--muted); }
+.v3-stat .precari-stat-note { color: var(--text); }
+.v3-what-q::before { background: #fff; color: var(--ink); }
+.v3-agent-sub::before, .sub-title::before { background: var(--ink); }
+.v3-agent { background: #111 radial-gradient(circle at 85% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 45%); }
+.v3-support-flow li:not(:last-child)::after { border-color: #777; }
+.slot.is-next .md { color: var(--ink); }
+.v3-schedule-card .slot.is-next { background: var(--paper); }
+.v3-hero::after { background: radial-gradient(circle, rgba(17,17,17,.06), rgba(17,17,17,0) 70%); }
+.v3-recruit { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--ink), var(--blue)) border-box; }
+.recruit-label { color: var(--blue); }
+.mark { color: var(--ink); background: linear-gradient(transparent 62%, rgba(208,2,27,.22) 62%); }
+
+/* LINEのボタンはLINEの緑 */
+.btn-line { background: #06C755; color: #fff; box-shadow: 0 10px 24px rgba(6,199,85,.28); }
+.btn-line:hover { background: #05A948; }
+
+/* 5. スマホのトップを詰める（見出しと「無料」が最初の画面に入るように） */
+@media (max-width: 860px) {
+  .v3-collage { padding: 0; }
+  .v3-photo-main img { aspect-ratio: auto; height: 180px; border-radius: 18px; }
+  .v3-photo-sub, .v3-float { display: none; }
+  .v3-stamp { width: 70px; height: 70px; font-size: 17px; right: 6px; top: -10px; outline-offset: -6px; }
+  .v3-stamp small { font-size: 11px; }
+  .v3-hero { padding-top: 18px; }
+  .v3-hero-copy { gap: 14px; }
+  .v3-hero-grid { gap: 18px; }
+  .v3-hero h1 { font-size: clamp(28px, 8vw, 40px); }
+  .v3-trust { padding: 10px 14px; }
+  .v3-trust strong { font-size: 38px; }
+}
+
+/* スマホでカードの文字を読みやすく（本文16px以上） */
+@media (max-width: 760px) {
+  .v3-cards p, .v3-meet p, .v3-agent-features p, .steps p, .v3-timeline p, .member-word, .precari-stat-note { font-size: 15px; }
+}
+.v3-trust span { display: block; }
+.v3-trust span small { display: block; margin-top: 2px; }
+@media (max-width: 520px) {
+  .v3-hero .lp-badges { gap: 6px; flex-wrap: nowrap; }
+  .v3-hero .lp-badges li { padding: 4px 10px 4px 4px; gap: 6px; }
+  .v3-hero .lp-badges span { font-size: 10px; padding: 2px 7px; }
+  .v3-hero .lp-badges strong { font-size: 14px; white-space: nowrap; }
+  .v3-trust strong { font-size: 34px; }
+  .v3-trust span { font-size: 13px; }
+}
