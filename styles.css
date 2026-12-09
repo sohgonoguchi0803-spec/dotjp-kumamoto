@@ -521,3 +521,17 @@ details[open] .faq-plus::after { transform: rotate(0deg); }
 }
 .free-banner strong { background: var(--red); color: #fff; font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; padding: 4px 16px; border-radius: 8px; letter-spacing: .04em; }
 .free-banner span { font-weight: 700; color: var(--ink); font-size: 15px; }
+
+/* ---------- 追加：企業との出会い・おすすめの人 ---------- */
+.meet { margin-bottom: clamp(40px, 6vw, 64px); }
+.meet-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 24px); }
+.meet-points li { border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 8px; align-content: start; background: #fff; }
+.meet-num { font-family: var(--font-en); font-weight: 700; font-size: 28px; line-height: 1; color: var(--blue); }
+.meet-points h4 { font-size: 18px; }
+.meet-points p { font-size: 15px; color: var(--muted); }
+.recommend { margin-bottom: clamp(48px, 7vw, 80px); padding: clamp(22px, 3.5vw, 32px); border-radius: 20px; background: var(--blue-pale); }
+.recommend .sub-title { margin-bottom: 14px; }
+.checks-light { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+.checks-light li { position: relative; padding-left: 28px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.checks-light li::before { content: ""; position: absolute; left: 3px; top: .45em; width: 12px; height: 7px; border-left: 3px solid var(--blue); border-bottom: 3px solid var(--blue); transform: rotate(-45deg); }
+@media (max-width: 820px) { .meet-points { grid-template-columns: 1fr; } .checks-light { grid-template-columns: 1fr; } }
