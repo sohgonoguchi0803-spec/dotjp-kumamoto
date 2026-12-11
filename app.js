@@ -62,3 +62,55 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = String(now.getFullYear());
 })();
+
+(function () {
+  "use strict";
+  // 最後のひと押しの「次回の合説」も、上と同じ日程にそろえる
+  var when = document.querySelector("[data-next-when]");
+  var where = document.querySelector("[data-next-place]");
+  var fWhen = document.querySelector("[data-next-when-final]");
+  var fWhere = document.querySelector("[data-next-place-final]");
+  var fChip = document.querySelector("[data-next-chip-final]");
+  var mainChip = document.querySelector("[data-next-chip]");
+  if (fWhen && when) fWhen.textContent = when.textContent;
+  if (fWhere && where) fWhere.textContent = where.textContent;
+  if (fChip && mainChip && mainChip.hidden) fChip.hidden = true;
+
+  // スクロールしたらヘッダーに影
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // スクロールで順番に表示（動きを減らす設定の人には出さない）
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduce) return;
+  var selector = [
+    ".sec-head", ".v3-worries li", ".affinity-wrap", ".v3-answer", ".v3-cards li", ".mid-cta",
+    ".v3-meet li", ".v3-recommend", ".v3-facts", ".v3-timeline li", ".v3-schedule-card", ".cta-row",
+    ".v3-voice-photo", ".donut-stat", "#voices .quote", ".v3-agent-head", ".v3-what", ".v3-agent-features li",
+    ".v3-stat", ".v3-support", ".v3-companies", ".v3-agent-cta", ".faq-list details", ".members-hint",
+    ".v3-recruit", ".final-cta-inner"
+  ].join(",");
+  var targets = document.querySelectorAll(selector);
+  document.documentElement.classList.add("has-reveal");
+  targets.forEach(function (el) {
+    el.classList.add("reveal");
+    var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.transitionDelay = (Math.min(siblings, 5) * 80) + "ms";
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        el.classList.add("is-in");
+        io.unobserve(el);
+        // 表示し終わったら遅延を外して、ホバーの動きを遅らせない
+        setTimeout(function () { el.style.transitionDelay = ""; }, 1300);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  targets.forEach(function (el) { io.observe(el); });
+})();
