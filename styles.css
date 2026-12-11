@@ -942,3 +942,5 @@ html { scroll-padding-top: 120px; }
 }
 @media (max-width: 960px) { .v3-company-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 560px) { .v3-company-grid { grid-template-columns: repeat(3, 1fr); } .v3-company-grid li { font-size: 11px; min-height: 48px; } }
+.v3-logo-wall { margin: 0; background: #fff; border-radius: 20px; padding: clamp(14px, 3vw, 28px); display: grid; place-items: center; }
+.v3-logo-wall img { width: 100%; max-width: 880px; height: auto; }
