@@ -926,3 +926,19 @@ html { scroll-padding-top: 120px; }
   .v3-trust strong { font-size: 34px; }
   .v3-trust span { font-size: 13px; }
 }
+
+/* 就活エージェント：6つの特長・紹介企業の例 */
+.v3-agent-features-6 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .v3-agent-features-6 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .v3-agent-features-6 { grid-template-columns: 1fr; } }
+.v3-companies { margin-bottom: clamp(36px, 5vw, 52px); }
+.v3-companies-title { color: #fff; font-weight: 900; font-size: clamp(18px, 2.4vw, 22px); margin-bottom: 16px; display: grid; gap: 4px; }
+.v3-companies-title span { font-size: 12px; font-weight: 500; color: #9A9A9A; }
+.v3-company-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.v3-company-grid li {
+  display: grid; place-items: center; min-height: 54px; padding: 8px 10px; text-align: center;
+  background: #fff; color: #222; border-radius: 10px; font-weight: 900; font-size: 13px; line-height: 1.3; letter-spacing: .01em;
+  font-family: "Helvetica Neue", Arial, var(--font-jp);
+}
+@media (max-width: 960px) { .v3-company-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .v3-company-grid { grid-template-columns: repeat(3, 1fr); } .v3-company-grid li { font-size: 11px; min-height: 48px; } }
