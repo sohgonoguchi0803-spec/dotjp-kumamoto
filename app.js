@@ -89,7 +89,7 @@
   if (!("IntersectionObserver" in window) || reduce) return;
   var selector = [
     ".sec-head", ".v3-worries li", ".affinity-wrap", ".v3-answer", ".v3-cards li", ".mid-cta",
-    ".v3-meet li", ".v3-recommend", ".v3-facts", ".v3-timeline li", ".v3-schedule-card", ".cta-row",
+    ".v3-meet li", ".needs", ".meet-lead", ".meet-close", ".past-companies li", ".v3-recommend", ".v3-facts", ".v3-timeline li", ".v3-schedule-card", ".cta-row",
     ".v3-voice-photo", ".donut-stat", "#voices .quote", ".v3-agent-head", ".v3-what", ".v3-agent-features li",
     ".v3-stat", ".v3-support", ".v3-companies", ".v3-agent-cta", ".faq-list details", ".members-hint",
     ".v3-recruit", ".final-cta-inner"
