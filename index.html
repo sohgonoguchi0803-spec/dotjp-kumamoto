@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -66,6 +66,7 @@
         <a class="next-chip lp-next" href="#schedule" data-next-chip>
           <span class="next-chip-label">次回の合説</span>
           <span class="next-chip-body"><span data-next-when>12/12（土）14:00〜17:00</span> <span data-next-place>株式会社think garbage</span></span>
+          <span class="next-chip-companies" data-next-companies hidden></span>
         </a>
       </div>
       <div class="v3-collage">
@@ -161,8 +162,21 @@
 
       <div class="companies-block">
         <h3 class="sub-title">参加する企業</h3>
-        <p class="companies-next"><span>次回以降</span>参加企業は、決まり次第<a href="https://www.instagram.com/dotjp_shukatu.kyushu/" target="_blank" rel="noopener noreferrer">公式Instagram</a>でお知らせします。</p>
-        <p class="companies-past-title">これまでに参加した企業<small>（2026年7〜8月の開催）</small></p>
+        <ul class="upcoming-companies">
+          <li data-date="2027-01-16"><time datetime="2027-01-16">1/16（土）</time><div><strong>有限会社鍬農組</strong></div></li>
+          <li data-date="2027-01-23"><time datetime="2027-01-23">1/23（土）</time><div><span class="tbd">調整中・決まり次第お知らせします</span></div></li>
+          <li data-date="2027-02-16"><time datetime="2027-02-16">2/16（火）</time><div><strong>株式会社コスギ不動産ホールディングス</strong><strong>新電元熊本テクノリサーチ株式会社</strong></div></li>
+          <li data-date="2027-02-25"><time datetime="2027-02-25">2/25（木）</time><div><strong>株式会社ハウディ</strong></div></li>
+        </ul>
+        <p class="companies-note">※参加企業は変わることがあります。最新の情報は<a href="https://www.instagram.com/dotjp_shukatu.kyushu/" target="_blank" rel="noopener noreferrer">公式Instagram</a>でもお知らせします。</p>
+        <p class="companies-past-title">これまでに参加した企業</p>
+        <p class="past-group-label">2026年12月12日の回</p>
+        <ul class="past-companies past-recent">
+          <li><strong>株式会社熊本日日新聞社</strong></li>
+          <li><strong>株式会社杉本本店</strong></li>
+          <li><strong>株式会社ハウディ</strong></li>
+        </ul>
+        <p class="past-group-label">2026年7〜8月の開催</p>
         <ul class="past-companies">
           <li><strong>玉名農業協同組合（JAたまな）</strong><span>玉名の暮らしを支える農協</span></li>
           <li><strong>株式会社九州エネルギーパートナーズ</strong><span>太陽光・蓄電池などの再エネ事業</span></li>
@@ -214,11 +228,11 @@
       </div>
       <div class="v3-schedule-card">
       <ol class="slots">
-        <li class="slot" data-date="2026-12-12"><time datetime="2026-12-12"><span class="md">12.12</span><span class="wd sat">土</span><span class="y">2026</span></time><span class="slot-info"><strong>株式会社think garbage</strong><span>14:00〜17:00</span></span><span class="slot-status">受付中</span></li>
-        <li class="slot" data-date="2027-01-16"><time datetime="2027-01-16"><span class="md">01.16</span><span class="wd sat">土</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本市流通情報会館</strong><span>501研修室｜14:00〜17:00</span></span><span class="slot-status">受付中</span></li>
-        <li class="slot" data-date="2027-01-23"><time datetime="2027-01-23"><span class="md">01.23</span><span class="wd sat">土</span><span class="y">2027</span></time><span class="slot-info"><strong>会場は決まり次第お知らせします</strong><span>14:00〜17:00</span></span><span class="slot-status">受付中</span></li>
-        <li class="slot" data-date="2027-02-16"><time datetime="2027-02-16"><span class="md">02.16</span><span class="wd">火</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本森都心プラザ</strong><span>A・B会議室｜14:00〜17:00</span></span><span class="slot-status">受付中</span></li>
-        <li class="slot" data-date="2027-02-25"><time datetime="2027-02-25"><span class="md">02.25</span><span class="wd">木</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本国際交流会館</strong><span>4F 第3会議室｜14:00〜17:00</span></span><span class="slot-status">受付中</span></li>
+        <li class="slot" data-date="2026-12-12"><time datetime="2026-12-12"><span class="md">12.12</span><span class="wd sat">土</span><span class="y">2026</span></time><span class="slot-info"><strong>株式会社think garbage</strong><span>14:00〜17:00</span><span class="slot-companies" data-companies="株式会社熊本日日新聞社、株式会社杉本本店、株式会社ハウディ"><b>参加企業</b>株式会社熊本日日新聞社／株式会社杉本本店／株式会社ハウディ</span></span><span class="slot-status">受付中</span></li>
+        <li class="slot" data-date="2027-01-16"><time datetime="2027-01-16"><span class="md">01.16</span><span class="wd sat">土</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本市流通情報会館</strong><span>501研修室｜14:00〜17:00</span><span class="slot-companies" data-companies="有限会社鍬農組"><b>参加企業</b>有限会社鍬農組</span></span><span class="slot-status">受付中</span></li>
+        <li class="slot" data-date="2027-01-23"><time datetime="2027-01-23"><span class="md">01.23</span><span class="wd sat">土</span><span class="y">2027</span></time><span class="slot-info"><strong>会場は決まり次第お知らせします</strong><span>14:00〜17:00</span><span class="slot-companies is-tbd" data-companies=""><b>参加企業</b>調整中（決まり次第お知らせします）</span></span><span class="slot-status">受付中</span></li>
+        <li class="slot" data-date="2027-02-16"><time datetime="2027-02-16"><span class="md">02.16</span><span class="wd">火</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本森都心プラザ</strong><span>A・B会議室｜14:00〜17:00</span><span class="slot-companies" data-companies="株式会社コスギ不動産ホールディングス、新電元熊本テクノリサーチ株式会社"><b>参加企業</b>株式会社コスギ不動産ホールディングス／新電元熊本テクノリサーチ株式会社</span></span><span class="slot-status">受付中</span></li>
+        <li class="slot" data-date="2027-02-25"><time datetime="2027-02-25"><span class="md">02.25</span><span class="wd">木</span><span class="y">2027</span></time><span class="slot-info"><strong>熊本国際交流会館</strong><span>4F 第3会議室｜14:00〜17:00</span><span class="slot-companies" data-companies="株式会社ハウディ"><b>参加企業</b>株式会社ハウディ</span></span><span class="slot-status">受付中</span></li>
       </ol>
       </div>
       <div class="cta-row">
@@ -346,7 +360,7 @@
         <details><summary><span class="faq-q">Q</span><span>誰が参加できますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">合同説明会もプレキャリも、主に大学3年生（2028年3月卒業予定）の人に向けたものです。</p></details>
         <details><summary><span class="faq-q">Q</span><span>本当に無料ですか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">はい。合同説明会の参加費も、プレキャリの利用料も無料です。</p></details>
         <details><summary><span class="faq-q">Q</span><span>合同説明会には何回参加してもいいですか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">はい、複数の日程に参加できます。回ごとに話せる企業や内容が変わります。</p></details>
-        <details><summary><span class="faq-q">Q</span><span>どんな企業が参加しますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">回ごとに参加する企業が変わります。最新の情報は<a href="https://www.instagram.com/dotjp_shukatu.kyushu/" target="_blank" rel="noopener noreferrer">公式Instagram</a>をチェックしてください。</p></details>
+        <details><summary><span class="faq-q">Q</span><span>どんな企業が参加しますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">回ごとに参加する企業が変わります。このページの「参加する企業」と「開催日程」で、日程ごとの参加企業を確認できます。</p></details>
         <details><summary><span class="faq-q">Q</span><span>プレキャリは、合説と一緒に使えますか？</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">はい。合説で気になった企業のことや、自己分析・ESの相談など、どちらも組み合わせて使えます。</p></details>
         <details><summary><span class="faq-q">Q</span><span>まだ就活のことが何も分かりません。</span><span class="faq-plus" aria-hidden="true"></span></summary><p class="faq-a">大丈夫です。合同説明会で企業の話を聞くところからでも、プレキャリの面談で何から始めるか整理するところからでも始められます。</p></details>
       </div>
@@ -409,6 +423,7 @@
         <a class="next-chip final-next" href="#schedule" data-next-chip-final>
           <span class="next-chip-label">次回の合説</span>
           <span class="next-chip-body"><span data-next-when-final>12/12（土）14:00〜17:00</span> <span data-next-place-final>株式会社think garbage</span></span>
+          <span class="next-chip-companies" data-next-companies-final hidden></span>
         </a>
       </div>
     </div>
@@ -435,6 +450,6 @@
   <a class="btn btn-line" href="https://line.me/ti/p/9gQTiUs10u" target="_blank" rel="noopener noreferrer">プレキャリ</a>
 </nav>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

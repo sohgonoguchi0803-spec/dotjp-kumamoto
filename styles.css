@@ -1165,3 +1165,42 @@ html { scroll-padding-top: 120px; }
 .v3-hero h1 { font-size: clamp(28px, 4.4vw, 52px); }
 .needs strong, .meet-lead strong, .v3-affinity { word-break: auto-phrase; }
 @media (max-width: 860px) { .v3-hero h1 { font-size: clamp(27px, 7.6vw, 40px); } }
+
+/* =========================================================
+   v7 参加企業
+   ========================================================= */
+/* 日程の各回 */
+.slot-companies { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.slot-companies b { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--ink); padding: 1px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
+.slot-companies.is-tbd { color: var(--muted); font-weight: 500; }
+.slot-companies.is-tbd b { background: #BDBAB4; }
+.slot.is-past .slot-companies b { background: #999; }
+
+/* 参加する企業（日程ごと） */
+.upcoming-companies { display: grid; gap: 10px; margin-bottom: 12px; }
+.upcoming-companies li {
+  display: grid; grid-template-columns: 120px 1fr; gap: 6px 18px; align-items: center;
+  background: #fff; border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow-sm);
+}
+.upcoming-companies time {
+  justify-self: start; font-family: var(--font-en), var(--font-jp); font-weight: 800; font-size: 16px; color: #fff;
+  background: var(--ink); padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+}
+.upcoming-companies div { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.upcoming-companies strong { font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.5; }
+.upcoming-companies strong + strong::before { content: "／"; color: #BDBAB4; margin-right: 10px; font-weight: 500; }
+.upcoming-companies .tbd { color: var(--muted); font-size: 14px; }
+.companies-note { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.companies-note a { color: var(--ink); font-weight: 700; }
+.past-group-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 14px 0 8px; }
+.past-companies.past-recent li { border-top-color: var(--red); }
+@media (max-width: 600px) {
+  .upcoming-companies li { grid-template-columns: 1fr; padding: 14px 16px; }
+  .upcoming-companies strong { font-size: 15px; }
+  .upcoming-companies strong + strong::before { content: none; }
+  .upcoming-companies div { display: grid; gap: 2px; }
+}
+
+/* 「次回の合説」の企業名 */
+.next-chip-companies { flex-basis: 100%; font-size: 13px; font-weight: 700; color: var(--ink); }
+.final-next .next-chip-companies { color: #fff; }

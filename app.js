@@ -114,3 +114,29 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   targets.forEach(function (el) { io.observe(el); });
 })();
+
+(function () {
+  "use strict";
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function toDate(str) { var p = str.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+
+  // 「参加する企業」から、終わった回を自動で外す
+  document.querySelectorAll(".upcoming-companies li[data-date]").forEach(function (li) {
+    if (toDate(li.getAttribute("data-date")) < today) li.hidden = true;
+  });
+
+  // 「次回の合説」に、その回の参加企業を出す
+  var next = document.querySelector(".slot.is-next");
+  var names = next && next.querySelector(".slot-companies") ? next.querySelector(".slot-companies").getAttribute("data-companies") : "";
+  ["[data-next-companies]", "[data-next-companies-final]"].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    if (names) {
+      el.textContent = "参加企業：" + names;
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  });
+})();
