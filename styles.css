@@ -1080,7 +1080,7 @@ html { scroll-padding-top: 120px; }
 .final-cta-inner {
   position: relative; overflow: hidden; display: grid; justify-items: center; gap: 18px; text-align: center; color: #fff;
   border-radius: clamp(24px, 4vw, 44px); padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 72px);
-  background: linear-gradient(180deg, rgba(17,17,17,.7), rgba(17,17,17,.9)), url("assets/photos/event-talk.jpg") center / cover;
+  background: linear-gradient(180deg, rgba(17,17,17,.7), rgba(17,17,17,.9)), url("assets/photos/1212-group.webp") center 40% / cover;
   box-shadow: var(--shadow-md);
 }
 .final-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; padding: 6px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; }
@@ -1204,3 +1204,26 @@ html { scroll-padding-top: 120px; }
 /* 「次回の合説」の企業名 */
 .next-chip-companies { flex-basis: 100%; font-size: 13px; font-weight: 700; color: var(--ink); }
 .final-next .next-chip-companies { color: #fff; }
+
+/* ===== v8: 12/12 event photos ===== */
+.v3-photo-main img { object-position: center 30%; }
+.event-gallery { margin-top: 56px; }
+.gallery-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gallery-grid figure, .gallery-group { margin: 0; }
+.gallery-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-md); display: block; }
+.gallery-grid figcaption, .gallery-group figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.gallery-group { margin-top: 18px; }
+.gallery-group img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 45%; border-radius: 20px; box-shadow: var(--shadow-md); display: block; }
+@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .event-gallery { margin-top: 40px; }
+  .gallery-grid { gap: 10px; }
+  .gallery-grid img { border-radius: 12px; }
+  .gallery-grid figcaption, .gallery-group figcaption { font-size: 12px; }
+  .gallery-group img { aspect-ratio: 16 / 10; border-radius: 14px; }
+  .v3-photo-main img { object-position: center 28%; }
+}
+.event-gallery { margin-bottom: 56px; }
+.gallery-group { max-width: 860px; margin-left: auto; margin-right: auto; }
+.gallery-group figcaption { text-align: center; }
+@media (max-width: 600px) { .event-gallery { margin-bottom: 40px; } }
